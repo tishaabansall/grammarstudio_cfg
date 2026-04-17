@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grammar Studio | Syntactic Noir</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=3" />
+</head>
+<body>
+
+  <div class="dashboard-layout">
+    
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        ACADEMIC PULSE
+      </div>
+      
+      <div class="sidebar-section">
+        <div class="section-label">LOGIC ENGINE</div>
+        <div class="section-sublabel">FORMAL GRAMMAR THEORY</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-view="input">
+          <span class="nav-icon">&lt;&gt;</span>
+          INPUT/WORKSPACE
+        </a>
+        <a href="#" class="nav-item" data-view="cnf">
+          <span class="nav-icon">/\</span>
+          CNF STEPS
+        </a>
+        <a href="#" class="nav-item" data-view="gnf">
+          <span class="nav-icon">◈</span>
+          GNF STEPS
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      
+      <header class="top-header">
+        <div class="top-brand-label">GRAMMAR STUDIO</div>
+        <div class="top-actions">
+          <button class="icon-btn settings-btn" id="btn-settings" aria-label="Settings" title="Settings">⚙</button>
+        </div>
+      </header>
+
+      <!-- Settings Panel -->
+      <div id="settings-panel" class="settings-panel hidden" role="dialog" aria-label="Settings">
+        <div class="settings-panel-inner">
+          <div class="settings-header">
+            <span class="settings-title">SETTINGS</span>
+            <button id="btn-close-settings" class="settings-close" aria-label="Close settings">✕</button>
+          </div>
+          <div class="settings-body">
+            <div class="setting-row">
+              <div class="setting-info">
+                <span class="setting-label">Appearance</span>
+                <span class="setting-desc">Toggle between dark and light mode</span>
+              </div>
+              <button id="btn-theme-toggle" class="theme-toggle" aria-label="Toggle theme">
+                <span class="theme-toggle-icon">☀</span>
+                <span class="theme-toggle-text">Light Mode</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hub-container">
+        
+        <!-- Left: Input Column -->
+        <section class="input-column">
+          <div class="input-column-content">
+            <div class="studio-header">
+            <div class="sup-title">FORMAL GRAMMAR TRANSFORMATION SUITE</div>
+            <h1 class="main-title">Grammar <span>Studio</span></h1>
+          </div>
+
+          <div class="input-panel">
+            <div class="panel-header">
+              <div class="header-left">
+                <span class="panel-dot"></span>
+                <span>CONTEXT-FREE GRAMMAR INPUT</span>
+              </div>
+              <div class="quick-inserts">
+                <button class="qi-btn" data-insert=" -> " title="Insert Arrow">-&gt;</button>
+                <button class="qi-btn" data-insert=" | " title="Insert OR">|</button>
+                <button class="qi-btn" data-insert="ε" title="Insert Epsilon">ε</button>
+              </div>
+            </div>
+            
+            <div class="input-wrapper">
+              <textarea id="grammar-input" class="grammar-textarea" spellcheck="false" placeholder="S -> AB | a&#10;A -> aA | ε&#10;B -> b | C&#10;C -> c"></textarea>
+            </div>
+            
+            <div class="action-row">
+              <button id="btn-cnf" class="btn btn-primary btn-cnf">CONVERT TO CNF</button>
+              <button id="btn-gnf" class="btn btn-ghost btn-gnf">CONVERT TO GNF</button>
+              <button id="btn-example" class="btn btn-ghost">LOAD EXAMPLE</button>
+              <button id="btn-reset" class="btn btn-ghost">RESET</button>
+            </div>
+          </div>
+
+          <div id="validation-error-box" class="error-box hidden">
+            <div class="error-header">
+              <span class="error-icon">!</span>
+              VALIDATION PROTOCOL ERROR
+            </div>
+            <div id="error-message-text" class="error-body"></div>
+          </div>
+
+          <!-- Legacy elements hidden for script compat -->
+          <div id="alert-area" class="hidden"></div>
+          <div id="line-counter" class="hidden"></div>
+          <button id="btn-validate" class="hidden"></button>
+
+
+          <div class="pipeline-section ui-card">
+            <div class="pipeline-title-row">
+              <span class="pipeline-title">EXECUTION PIPELINE</span>
+              <span class="pipeline-status">READY FOR STREAM</span>
+            </div>
+            
+            <div id="output-section" class="hidden">
+              <!-- CNF Output -->
+              <div id="panel-cnf" class="tab-panel active">
+                <div id="cnf-steps-container" class="steps-container">
+                  <div class="placeholder-step empty-state">
+                    <div class="empty-icon">📋</div>
+                    <div>AWAITING INPUT EXECUTION<br><span>PRESS CONVERT TO GENERATE LOGIC STEPS</span></div>
+                  </div>
+                </div>
+                <!-- Hidden elements for script compat -->
+                <div id="cnf-progress-fill" class="hidden"></div>
+                <div id="cnf-step-label" class="hidden"></div>
+                <div id="cnf-step-pct" class="hidden"></div>
+                <div id="cnf-step-dots" class="hidden"></div>
+              </div>
+              
+              <!-- GNF Output -->
+              <div id="panel-gnf" class="tab-panel hidden">
+                <div id="gnf-steps-container" class="steps-container"></div>
+                <div id="gnf-progress-fill" class="hidden"></div>
+                <div id="gnf-step-label" class="hidden"></div>
+                <div id="gnf-step-pct" class="hidden"></div>
+                <div id="gnf-step-dots" class="hidden"></div>
+              </div>
+            </div>
+            
+          </div>
+          </div>
+        </section>
+
+        <!-- Right: Documentation Column -->
+        <aside class="pipeline-column doc-column">
+          
+          <div class="sticky-controls-wrapper sticky top-0 z-50">
+            <div class="control-pill" id="cnf-controls">
+              <button class="ctrl-btn" id="cnf-prev">&larr; Previous</button>
+              <button class="ctrl-btn play-btn" id="cnf-autoplay">▶ Auto-Play</button>
+              <button class="ctrl-btn" id="cnf-next">Next &rarr;</button>
+            </div>
+            <div class="control-pill hidden" id="gnf-controls">
+              <button class="ctrl-btn" id="gnf-prev">&larr; Previous</button>
+              <button class="ctrl-btn play-btn" id="gnf-autoplay">▶ Auto-Play</button>
+              <button class="ctrl-btn" id="gnf-next">Next &rarr;</button>
+            </div>
+          </div>
+
+          <div class="badges-row">
+            <div class="badge-dark">
+              <span class="bd-label">COMPLEXITY</span>
+              <span class="bd-val" id="doc-complexity">O(N³) REDUCTION</span>
+            </div>
+            <div class="badge-dark">
+              <span class="bd-label">TYPE</span>
+              <span class="bd-val" id="doc-type">CONTEXT-FREE</span>
+            </div>
+          </div>
+
+          <div class="pipeline-section" style="flex: 1; display: flex; flex-direction: column;">
+            <div class="pipeline-title-row">
+              <span class="pipeline-title">THEORY & EXPLANATIONS</span>
+            </div>
+            
+            <div id="dynamic-documentation" class="computational-note" style="margin-top: 0; min-height: 200px; display: flex; flex-direction: column;">
+              <div id="doc-title" class="note-title">AWAITING STEP</div>
+              <div id="doc-body" class="note-body">
+                Press "Convert to CNF" or "Convert to GNF" to generate step-by-step transformations and view explanations here.
+              </div>
+            </div>
+          </div>
+
+          <div class="computational-note">
+            <div class="note-title">COMPUTATIONAL NOTE</div>
+            <div class="note-body">
+              The transformation to <strong style="color:white;">Chomsky Normal Form (CNF)</strong> ensures every production is either of the form A &rightarrow; BC or A &rightarrow; a. This is crucial for parsing algorithms like <strong style="color:white;">CYK</strong>.
+            </div>
+          </div>
+
+        </aside>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Loading & Modals -->
+  <div id="loading-overlay" class="loading-overlay hidden">
+    <div class="loader-ring"></div>
+  </div>
+
+  <div id="examples-modal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal-content" role="dialog">
+      <div class="modal-header">
+        <h2 class="modal-title">Examples Library</h2>
+        <button id="btn-close-modal" class="btn-close-modal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="example-grid" id="example-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tooltip" class="hidden"></div>
+
+  <script src="/static/script.js?v=3"></script>
+</body>
+</html>

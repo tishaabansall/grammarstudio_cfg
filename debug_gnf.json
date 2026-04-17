@@ -1,0 +1,131 @@
+[
+  {
+    "step": 1,
+    "title": "Preprocessing \u2014 Remove \u03b5 and Unit Productions",
+    "explanation": "Before converting to GNF, we must remove \u03b5-productions and unit productions. This is a prerequisite that ensures the grammar is in a clean form. No nullable variables found. No \u03b5-productions to remove.",
+    "grammar_before": [
+      "S \u2192 A B | a",
+      "A \u2192 a A | a",
+      "B \u2192 b B | b"
+    ],
+    "grammar_after": [
+      "S \u2192 A B | a",
+      "A \u2192 a A | a",
+      "B \u2192 b B | b"
+    ],
+    "changed": false,
+    "highlight": []
+  },
+  {
+    "step": 2,
+    "title": "Convert to CNF Form",
+    "explanation": "GNF conversion benefits from starting with a CNF-like structure. We binarize long productions and introduce terminal variables for mixed productions. Binary vars: none. Terminal vars: T0, T1.",
+    "grammar_before": [
+      "S \u2192 A B | a",
+      "A \u2192 a A | a",
+      "B \u2192 b B | b"
+    ],
+    "grammar_after": [
+      "S \u2192 A B | a",
+      "A \u2192 T0 A | a",
+      "B \u2192 T1 B | b",
+      "T0 \u2192 a",
+      "T1 \u2192 b"
+    ],
+    "changed": true,
+    "highlight": [
+      "T0",
+      "T1"
+    ]
+  },
+  {
+    "step": 3,
+    "title": "Rename Variables to A1, A2, A3, \u2026",
+    "explanation": "GNF requires an ordered numbering of variables. We rename all non-terminals systematically: S \u2192 A1, A \u2192 A2, B \u2192 A3, T0 \u2192 A4, T1 \u2192 A5. This ordering is crucial for the next step where we enforce i < j constraints.",
+    "grammar_before": [
+      "S \u2192 A B | a",
+      "A \u2192 T0 A | a",
+      "B \u2192 T1 B | b",
+      "T0 \u2192 a",
+      "T1 \u2192 b"
+    ],
+    "grammar_after": [
+      "A1 \u2192 A2 A3 | a",
+      "A2 \u2192 A4 A2 | a",
+      "A3 \u2192 A5 A3 | b",
+      "A4 \u2192 a",
+      "A5 \u2192 b"
+    ],
+    "changed": true,
+    "highlight": [
+      "A1",
+      "A2",
+      "A3",
+      "A4",
+      "A5"
+    ]
+  },
+  {
+    "step": 4,
+    "title": "Enforce Ordering Constraint (i < j)",
+    "explanation": "For GNF, each production Ai \u2192 Aj \u03b1 must satisfy j > i (no backward references). Where Ai \u2192 Aj \u03b1 with j \u2264 i, we substitute Aj's productions into Ai. No ordering violations found.",
+    "grammar_before": [
+      "A1 \u2192 A2 A3 | a",
+      "A2 \u2192 A4 A2 | a",
+      "A3 \u2192 A5 A3 | b",
+      "A4 \u2192 a",
+      "A5 \u2192 b"
+    ],
+    "grammar_after": [
+      "A1 \u2192 A2 A3 | a",
+      "A2 \u2192 A4 A2 | a",
+      "A3 \u2192 A5 A3 | b",
+      "A4 \u2192 a",
+      "A5 \u2192 b"
+    ],
+    "changed": false,
+    "highlight": []
+  },
+  {
+    "step": 5,
+    "title": "Remove Left Recursion",
+    "explanation": "GNF cannot have left recursion. For any Ai \u2192 Ai \u03b1 | \u03b2, we remove it by: introducing Ai' where Ai \u2192 \u03b2 Ai' and Ai' \u2192 \u03b1 Ai' | \u03b5. No left recursion found.",
+    "grammar_before": [
+      "A1 \u2192 A2 A3 | a",
+      "A2 \u2192 A4 A2 | a",
+      "A3 \u2192 A5 A3 | b",
+      "A4 \u2192 a",
+      "A5 \u2192 b"
+    ],
+    "grammar_after": [
+      "A1 \u2192 A2 A3 | a",
+      "A2 \u2192 A4 A2 | a",
+      "A3 \u2192 A5 A3 | b",
+      "A4 \u2192 a",
+      "A5 \u2192 b"
+    ],
+    "changed": false,
+    "highlight": []
+  },
+  {
+    "step": 6,
+    "title": "Finalize GNF \u2014 Ensure All Productions Start with a Terminal",
+    "explanation": "The defining property of GNF is: every production must start with a terminal symbol followed by zero or more non-terminals. We do a final substitution pass to enforce this. After this step, the grammar is in Greibach Normal Form.",
+    "grammar_before": [
+      "A1 \u2192 A2 A3 | a",
+      "A2 \u2192 A4 A2 | a",
+      "A3 \u2192 A5 A3 | b",
+      "A4 \u2192 a",
+      "A5 \u2192 b"
+    ],
+    "grammar_after": [
+      "A1 \u2192 a A2 A3 | a A3 | a",
+      "A2 \u2192 a A2 | a",
+      "A3 \u2192 b A3 | b",
+      "A4 \u2192 a",
+      "A5 \u2192 b"
+    ],
+    "changed": true,
+    "highlight": []
+  }
+]
